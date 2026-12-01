@@ -187,14 +187,15 @@
           </div>
         </div>
 
-
-
         <div class="list-item highlight" data-category="highlight">
           <div class="project-description">
             <h3><b>Beyond Grasping</b>, Learning Synergistic Multi-Skill Manipulation for a Real-World
               Dual-Arm Robot in Dense Clutter</h3>
             <p>
               <a href="https://doi.org/10.1109/IROS61738.2026.11776706" target="_blank" rel="noopener">Conference</a>
+              &nbsp;|&nbsp;
+              <a href="images/iros_2026_poster.jpg" target="_blank" rel="noopener" class="poster-link"
+                data-poster="images/iros_2026_poster.jpg" title="View the poster">Poster</a>
               &nbsp;|&nbsp;
 
               <a href="#" onclick="showMessage3(event); return false;" style="cursor: pointer;">Paper</a>
@@ -678,6 +679,59 @@
     })();
 
 
+  </script>
+  <script>
+    (function () {
+      function openPoster(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.className = 'poster-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', alt || 'Poster');
+
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = alt || 'Poster';
+
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'poster-close';
+        close.setAttribute('aria-label', 'Close poster');
+        close.innerHTML = '&times;';
+
+        overlay.appendChild(img);
+        overlay.appendChild(close);
+        document.body.appendChild(overlay);
+
+        var previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        function closeOverlay() {
+          overlay.remove();
+          document.body.style.overflow = previousOverflow;
+          document.removeEventListener('keydown', onKeydown);
+        }
+        function onKeydown(e) {
+          if (e.key === 'Escape') closeOverlay();
+        }
+
+        overlay.addEventListener('click', function (e) {
+          if (e.target !== img) closeOverlay();
+        });
+        document.addEventListener('keydown', onKeydown);
+        close.focus();
+      }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest ? e.target.closest('a.poster-link') : null;
+        if (!link) return;
+        e.preventDefault();
+        openPoster(
+          link.getAttribute('data-poster') || link.getAttribute('href'),
+          link.getAttribute('data-alt') || 'Poster'
+        );
+      });
+    })();
   </script>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
